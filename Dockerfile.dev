@@ -1,0 +1,22 @@
+FROM ruby:3.4-slim
+
+# Dependencias necesarias para Rails y PostgreSQL
+RUN apt-get update -qq && apt-get install -y \
+    build-essential \
+    git \
+    libpq-dev \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Directorio de trabajo
+WORKDIR /app
+
+# Configuración del usuario de desarrollo
+ARG UID=1000
+ARG GID=1000
+
+RUN groupadd -g ${GID} developer && \
+    useradd -m -u ${UID} -g developer developer
+
+# Ejecutaremos los comandos como usuario normal
+USER developer

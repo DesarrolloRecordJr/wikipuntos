@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:17
+    container_name: wiki_puntos_db
+    environment:
+      POSTGRES_USER: wiki_user
+      POSTGRES_PASSWORD: wiki_password_dev
+      POSTGRES_DB: wiki_puntos_development
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    container_name: wiki_puntos_web
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      DATABASE_HOST: db
+      DATABASE_USERNAME: wiki_user
+      DATABASE_PASSWORD: wiki_password_dev
+
+volumes:
+  postgres_data:
