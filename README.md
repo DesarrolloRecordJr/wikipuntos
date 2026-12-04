@@ -1,4 +1,24 @@
-Generar Proyecto - Wiki Puntos
-1. instalar dependencias de rails, bundle, postgreSQL
-sudo apt update
-sudo apt install -y build-essential libpq-dev libyaml-dev curl git postgresql postgresql-contrib
+# README
+
+This README would normally document whatever steps are necessary to get the
+application up and running.
+
+Things you may want to cover:
+
+* Ruby version
+
+* System dependencies
+
+* Configuration
+
+* Database creation
+
+* Database initialization
+
+* How to run the test suite
+
+* Services (job queues, cache servers, search engines, etc.)
+
+* Deployment instructions
+
+* ...

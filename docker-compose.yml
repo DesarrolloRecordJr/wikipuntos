@@ -1,3 +1,4 @@
+
 services:
   db:
     image: postgres:17
@@ -30,6 +31,7 @@ services:
       DATABASE_HOST: db
       DATABASE_USERNAME: wiki_user
       DATABASE_PASSWORD: wiki_password_dev
+      BUNDLE_PATH: /app/vendor/bundle
 
 volumes:
   postgres_data:

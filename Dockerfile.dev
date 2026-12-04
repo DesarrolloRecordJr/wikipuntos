@@ -11,12 +11,16 @@ RUN apt-get update -qq && apt-get install -y \
 # Directorio de trabajo
 WORKDIR /app
 
+# Instalar Ruby on Rails
+RUN gem install rails -v 8.1.1
+
 # Configuración del usuario de desarrollo
 ARG UID=1000
 ARG GID=1000
 
 RUN groupadd -g ${GID} developer && \
-    useradd -m -u ${UID} -g developer developer
+    useradd -m -u ${UID} -g developer developer && \
+    chown -R developer:developer /usr/local/bundle
 
 # Ejecutaremos los comandos como usuario normal
 USER developer
