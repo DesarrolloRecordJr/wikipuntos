@@ -8,10 +8,10 @@ class SessionsController < ApplicationController
     user = User.find_by(email: params[:email])
     if user&.authenticate(params[:password])
       session[:user_id] = user.id
-      redirect_to root_path, notice: "Logueo exitoso."
+      redirect_to root_path, notice: "Inicio de sesión exitoso."
     else
       flash.now[:alert] = "Correo electrónico o contraseña inválidos."
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 # Este método maneja la destrucción de la sesión del usuario (cierre de sesión).
