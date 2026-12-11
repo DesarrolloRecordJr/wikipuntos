@@ -1,15 +1,15 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
-  email: MyString
-  first_name: MyString
-  last_name: MyString
-  document_number: MyString
-  active: false
+  email: admin@test.com
+  first_name: Administrador
+  last_name: Prueba
+  document_number: 100000001
+  active: true
+  password_digest: <%= BCrypt::Password.create("password123") %>
 
 two:
-  email: MyString
-  first_name: MyString
-  last_name: MyString
-  document_number: MyString
-  active: false
+  email: usuario@test.com
+  first_name: Usuario
+  last_name: Prueba
+  document_number: 100000002
+  active: true
+  password_digest: <%= BCrypt::Password.create("password123") %>
