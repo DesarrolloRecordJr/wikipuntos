@@ -1,0 +1,58 @@
+
+<%= form_with(model: @user, class: "space-y-5") do |form| %>
+  <% if @user.errors.any? %>
+    <div class="bg-red-50 border border-red-200 text-red-700 p-4 rounded-lg">
+      <p class="font-semibold">No se pudo guardar el usuario:</p>
+      <ul class="list-disc pl-5 mt-2">
+        <% @user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :first_name, "Nombres", class: "block text-sm font-medium mb-1" %>
+    <%= form.text_field :first_name, class: "w-full border rounded-lg p-2.5" %>
+  </div>
+
+  <div>
+    <%= form.label :last_name, "Apellidos", class: "block text-sm font-medium mb-1" %>
+    <%= form.text_field :last_name, class: "w-full border rounded-lg p-2.5" %>
+  </div>
+
+  <div>
+    <%= form.label :email, "Correo electrónico", class: "block text-sm font-medium mb-1" %>
+    <%= form.email_field :email, class: "w-full border rounded-lg p-2.5" %>
+  </div>
+
+  <div>
+    <%= form.label :document_number, "Número de documento", class: "block text-sm font-medium mb-1" %>
+    <%= form.text_field :document_number, class: "w-full border rounded-lg p-2.5" %>
+  </div>
+
+  <div>
+    <%= form.label :password, "Contraseña", class: "block text-sm font-medium mb-1" %>
+    <%= form.password_field :password, class: "w-full border rounded-lg p-2.5" %>
+    <% if @user.persisted? %>
+      <p class="text-sm text-gray-500 mt-1">Déjala vacía si no deseas cambiarla.</p>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.label :password_confirmation, "Confirmar contraseña", class: "block text-sm font-medium mb-1" %>
+    <%= form.password_field :password_confirmation, class: "w-full border rounded-lg p-2.5" %>
+  </div>
+
+  <% if @user.persisted? %>
+    <div>
+      <%= form.label :active, "Estado", class: "block text-sm font-medium mb-1" %>
+      <%= form.select :active, [["Activo", true], ["Inactivo", false]], {}, class: "w-full border rounded-lg p-2.5" %>
+    </div>
+  <% end %>
+
+  <div class="flex gap-3">
+    <%= form.submit "Guardar usuario", class: "bg-blue-600 text-white px-5 py-2.5 rounded-lg hover:bg-blue-700 cursor-pointer" %>
+    <%= link_to "Cancelar", users_path, class: "border px-5 py-2.5 rounded-lg" %>
+  </div>
+<% end %>

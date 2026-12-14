@@ -1,0 +1,17 @@
+<div class="max-w-3xl mx-auto px-6 py-8">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold">Detalle del usuario</h1>
+    <%= link_to "Volver", users_path, class: "text-blue-600" %>
+  </div>
+
+  <div class="bg-white shadow rounded-lg p-6 space-y-4">
+    <p><strong>Nombres:</strong> <%= @user.first_name %></p>
+    <p><strong>Apellidos:</strong> <%= @user.last_name %></p>
+    <p><strong>Correo:</strong> <%= @user.email %></p>
+    <p><strong>Documento:</strong> <%= @user.document_number %></p>
+    <p><strong>Estado:</strong> <%= @user.active ? "Activo" : "Inactivo" %></p>
+
+    <%= link_to "Editar usuario", edit_user_path(@user),
+        class: "inline-block bg-blue-600 text-white px-4 py-2 rounded-lg" %>
+  </div>
+</div>
