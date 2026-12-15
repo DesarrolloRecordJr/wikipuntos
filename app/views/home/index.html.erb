@@ -81,35 +81,49 @@
           </div>
         <% end %>
 
-        <div class="rounded-2xl border border-slate-200 bg-slate-100/80 p-6">
-          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-200 text-slate-500">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-            </svg>
+        <%= link_to zones_path,
+            class: "group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-900/10" do %>
+          <div class="absolute right-0 top-0 h-24 w-24 -translate-y-8 translate-x-8 rounded-full bg-emerald-100 transition group-hover:scale-125"></div>
+          <div class="relative">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/25">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">Zonas</h3>
+            <p class="mt-2 min-h-12 text-sm leading-6 text-slate-500">
+              Gestiona las zonas geográficas registradas en el sistema.
+            </p>
+            <div class="mt-5 flex items-center text-sm font-semibold text-emerald-600">
+              Administrar zonas
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" class="ml-2 h-4 w-4 transition group-hover:translate-x-1">
+                <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.84a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.41H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" />
+              </svg>
+            </div>
           </div>
-          <div class="flex items-center justify-between gap-3">
-            <h3 class="text-xl font-bold text-slate-700">Zonas</h3>
-            <span class="rounded-full bg-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-500">Próximamente</span>
-          </div>
-          <p class="mt-2 text-sm leading-6 text-slate-500">
-            Administración de zonas geográficas.
-          </p>
-        </div>
+        <% end %>
 
-        <div class="rounded-2xl border border-slate-200 bg-slate-100/80 p-6">
-          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-200 text-slate-500">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" />
-            </svg>
+        <%= link_to centers_path,
+            class: "group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-200 hover:shadow-xl hover:shadow-amber-900/10" do %>
+          <div class="absolute right-0 top-0 h-24 w-24 -translate-y-8 translate-x-8 rounded-full bg-amber-100 transition group-hover:scale-125"></div>
+          <div class="relative">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-600 text-white shadow-lg shadow-amber-600/25">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">Centros de costo</h3>
+            <p class="mt-2 min-h-12 text-sm leading-6 text-slate-500">
+              Configura y controla los centros de costo asociados a las zonas.
+            </p>
+            <div class="mt-5 flex items-center text-sm font-semibold text-amber-600">
+              Administrar centros
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" class="ml-2 h-4 w-4 transition group-hover:translate-x-1">
+                <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.84a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.41H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" />
+              </svg>
+            </div>
           </div>
-          <div class="flex items-center justify-between gap-3">
-            <h3 class="text-xl font-bold text-slate-700">Centros de costo</h3>
-            <span class="rounded-full bg-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-500">Próximamente</span>
-          </div>
-          <p class="mt-2 text-sm leading-6 text-slate-500">
-            Configuración y control de centros de costo.
-          </p>
-        </div>
+        <% end %>
 
         <div class="rounded-2xl border border-slate-200 bg-slate-100/80 p-6">
           <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-200 text-slate-500">

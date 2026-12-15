@@ -2,6 +2,8 @@ Rails.application.routes.draw do
   root "home#index"
 
   resources :users
+  resources :zones
+  resources :centers
   resources :roles
 
   get "login", to: "sessions#new"

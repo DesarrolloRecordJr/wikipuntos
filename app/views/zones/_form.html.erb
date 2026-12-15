@@ -1,0 +1,35 @@
+<%= form_with(model: @zone, class: "space-y-6") do |form| %>
+  <% if @zone.errors.any? %>
+    <div class="rounded-xl border border-red-200 bg-red-50 p-4">
+      <p class="font-semibold text-red-700">
+        No se pudo guardar la zona:
+      </p>
+
+      <ul class="mt-2 list-disc pl-5 text-sm text-red-600">
+        <% @zone.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :code, "Código", class: "mb-2 block text-sm font-semibold text-slate-700" %>
+    <%= form.number_field :code,
+        class: "w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+  </div>
+
+  <div>
+    <%= form.label :name, "Nombre de la zona", class: "mb-2 block text-sm font-semibold text-slate-700" %>
+    <%= form.text_field :name,
+        class: "w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= form.submit "Guardar zona",
+        class: "rounded-xl bg-blue-700 px-6 py-3 font-semibold text-white hover:bg-blue-800 transition" %>
+
+    <%= link_to "Cancelar", zones_path,
+        class: "rounded-xl border border-slate-300 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50 transition" %>
+  </div>
+<% end %>

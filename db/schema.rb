@@ -10,9 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_200949) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_145451) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "centers", force: :cascade do |t|
+    t.string "name", null: false
+    t.bigint "zone_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["zone_id"], name: "index_centers_on_zone_id"
+  end
 
   create_table "roles", force: :cascade do |t|
     t.integer "code", null: false
@@ -54,6 +62,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_200949) do
     t.index ["name"], name: "index_zones_on_name", unique: true
   end
 
+  add_foreign_key "centers", "zones"
   add_foreign_key "user_roles", "roles"
   add_foreign_key "user_roles", "users"
 end

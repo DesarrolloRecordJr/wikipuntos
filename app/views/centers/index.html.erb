@@ -1,0 +1,120 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+
+    <header class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wider text-blue-700">
+          Administración
+        </p>
+
+        <h1 class="mt-2 text-3xl font-bold text-slate-900">
+          Centros de costo
+        </h1>
+
+        <p class="mt-2 text-slate-600">
+          Gestiona los centros de costo y sus zonas asociadas.
+        </p>
+      </div>
+
+      <%= link_to new_center_path,
+          class: "inline-flex items-center justify-center rounded-xl bg-blue-700 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-800" do %>
+        + Nuevo centro de costo
+      <% end %>
+    </header>
+
+    <div class="mb-8 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <p class="text-sm font-medium text-slate-500">
+          Total de centros de costo
+        </p>
+
+        <p class="mt-2 text-3xl font-bold text-slate-900">
+          <%= @centers.count %>
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <p class="text-sm font-medium text-slate-500">
+          Registrados en los últimos 7 días
+        </p>
+
+        <p class="mt-2 text-3xl font-bold text-slate-900">
+          <%= @centers.where(created_at: 7.days.ago..Time.current).count %>
+        </p>
+      </div>
+    </div>
+
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div class="border-b border-slate-200 px-6 py-5">
+        <h2 class="text-lg font-bold text-slate-900">
+          Centros registrados
+        </h2>
+      </div>
+
+      <% if @centers.any? %>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200">
+            <thead class="bg-slate-50">
+              <tr>
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  Nombre
+                </th>
+
+                <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  Zona
+                </th>
+
+                <th class="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  Acciones
+                </th>
+              </tr>
+            </thead>
+
+            <tbody class="divide-y divide-slate-100">
+              <% @centers.each do |center| %>
+                <tr class="transition hover:bg-blue-50/50">
+                  <td class="px-6 py-4 font-semibold text-slate-900">
+                    <%= center.name %>
+                  </td>
+
+                  <td class="px-6 py-4 text-sm text-slate-600">
+                    <%= center.zone.name %>
+                  </td>
+
+                  <td class="whitespace-nowrap px-6 py-4">
+                    <div class="flex justify-end gap-2">
+                      <%= link_to "Ver", center_path(center),
+                          class: "rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100" %>
+
+                      <%= link_to "Editar", edit_center_path(center),
+                          class: "rounded-lg border border-blue-200 px-3 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-50" %>
+
+                      <%= button_to "Eliminar", center_path(center),
+                          method: :delete,
+                          form: { data: { turbo_confirm: "¿Estás seguro de eliminar este centro de costo?" } },
+                          class: "rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50" %>
+                    </div>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <div class="px-6 py-16 text-center">
+          <h3 class="text-lg font-semibold text-slate-900">
+            No hay centros de costo registrados
+          </h3>
+
+          <p class="mt-2 text-sm text-slate-500">
+            Comienza registrando el primer centro de costo.
+          </p>
+
+          <%= link_to "Registrar centro de costo", new_center_path,
+              class: "mt-5 inline-flex rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800" %>
+        </div>
+      <% end %>
+    </div>
+
+  </div>
+</div>

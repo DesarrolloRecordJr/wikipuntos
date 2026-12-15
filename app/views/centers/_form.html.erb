@@ -1,0 +1,40 @@
+<%= form_with(model: @center, class: "space-y-6") do |form| %>
+  <% if @center.errors.any? %>
+    <div class="rounded-xl border border-red-200 bg-red-50 p-4">
+      <p class="font-semibold text-red-700">
+        No se pudo guardar el centro de costo:
+      </p>
+
+      <ul class="mt-2 list-disc pl-5 text-sm text-red-600">
+        <% @center.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, "Nombre del centro de costo",
+        class: "mb-2 block text-sm font-semibold text-slate-700" %>
+
+    <%= form.text_field :name,
+        class: "w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" %>
+  </div>
+
+  <div>
+    <%= form.label :zone_id, "Zona",
+        class: "mb-2 block text-sm font-semibold text-slate-700" %>
+
+    <%= form.collection_select :zone_id, Zone.order(:name), :id, :name,
+        { prompt: "Selecciona una zona" },
+        { class: "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" } %>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= form.submit "Guardar centro de costo",
+        class: "rounded-xl bg-blue-700 px-6 py-3 font-semibold text-white hover:bg-blue-800 transition" %>
+
+    <%= link_to "Cancelar", centers_path,
+        class: "rounded-xl border border-slate-300 px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50 transition" %>
+  </div>
+<% end %>
