@@ -1,0 +1,7 @@
+one:
+  name: Fibra óptica
+  description: Tecnología de conexión por fibra óptica
+
+two:
+  name: Radio enlace
+  description: Tecnología de conexión inalámbrica

@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   resources :users
   resources :zones
   resources :centers
+  resources :technologies
   resources :roles
 
   get "login", to: "sessions#new"
