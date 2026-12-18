@@ -1,6 +1,10 @@
 class User < ApplicationRecord
-    has_secure_password
+  has_secure_password
 
-    has_many :user_roles
-    has_many :roles, through: :user_roles
+  has_many :user_roles
+  has_many :roles, through: :user_roles
+
+  def admin?
+    roles.exists?(description: "Administrador")
+  end
 end

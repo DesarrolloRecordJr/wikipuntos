@@ -1,0 +1,40 @@
+<%
+# Construyendo la lista de elementos de navegación según el rol del usuario
+  navigation_items = []
+  navigation_items << ["Panel principal", root_path] if current_user.admin?
+  navigation_items.concat([
+    ["Puntos", points_path],
+    ["Zonas", zones_path],
+    ["Centros de costo", centers_path],
+    ["Tecnologías", technologies_path],
+    ["Usuarios", users_path],
+    ["Roles", roles_path]
+  ])
+%>
+
+<aside aria-label="Navegación principal" class="hidden w-64 shrink-0 flex-col justify-between border-r border-slate-200 bg-white px-4 py-6 lg:flex">
+  <div>
+    <p class="px-3 pb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+      Menú principal
+    </p>
+    <nav class="flex flex-col gap-1">
+      <% navigation_items.each do |label, path| %>
+        <% active = current_page?(path) %>
+        <%= link_to path,
+            "aria-current": (active ? "page" : nil),
+            class: "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition #{active ? 'bg-blue-50 font-semibold text-blue-800' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}" do %>
+          <span class="h-1.5 w-1.5 rounded-full <%= active ? 'bg-blue-700' : 'bg-slate-400' %>" aria-hidden="true"></span>
+          <%= label %>
+        <% end %>
+      <% end %>
+    </nav>
+  </div>
+
+  <div class="mt-8 flex items-center gap-3 rounded-lg bg-slate-50 px-3 py-3">
+    <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500" aria-hidden="true"></span>
+    <span>
+      <span class="block text-xs font-semibold text-slate-700">Wiki Puntos</span>
+      <span class="block text-xs text-slate-500">Sesión activa</span>
+    </span>
+  </div>
+</aside>

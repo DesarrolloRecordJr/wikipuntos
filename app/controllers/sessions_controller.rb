@@ -8,7 +8,7 @@ class SessionsController < ApplicationController
     user = User.find_by(email: params[:email])
     if user&.authenticate(params[:password])
       session[:user_id] = user.id
-      redirect_to root_path, notice: "Inicio de sesión exitoso."
+      redirect_to(user.admin? ? root_path : points_path, notice: "Inicio de sesión exitoso.")
     else
       flash.now[:alert] = "Correo electrónico o contraseña inválidos."
       render :new, status: :unprocessable_entity

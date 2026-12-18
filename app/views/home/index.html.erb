@@ -1,145 +1,116 @@
-  <div class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
-  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-    <header class="mb-10 rounded-3xl bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-600 px-6 py-8 text-white shadow-xl shadow-blue-900/10 sm:px-10 sm:py-10">
-        <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-blue-100">
-              Panel de administración
-            </p>
-            <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
-              Bienvenido a Wiki Puntos
-            </h1>
-            <p class="mt-3 max-w-2xl text-sm leading-6 text-blue-100 sm:text-base">
-            Gestiona usuarios, roles y la configuración del sistema desde un solo lugar.
-            </p>
-          </div>
-
-          <%= button_to "Cerrar sesión",
-            logout_path,
-            method: :delete,
-            class: "inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-blue-700 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-700" %>
-        </div>
-    </header>
-
-    <section aria-labelledby="administration-heading">
-      <div class="mb-6 flex items-end justify-between">
-        <div>
-          <h2 id="administration-heading" class="text-2xl font-bold text-slate-900">
-            Administración
-          </h2>
-          <p class="mt-1 text-sm text-slate-500">
-            Selecciona un módulo para comenzar.
-          </p>
-        </div>
-        <span class="hidden rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-500 shadow-sm ring-1 ring-slate-200 sm:inline-flex">
-          5 módulos
-        </span>
-      </div>
-
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-        <%= link_to users_path,
-            class: "group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/10" do %>
-          <div class="absolute right-0 top-0 h-24 w-24 -translate-y-8 translate-x-8 rounded-full bg-blue-100 transition group-hover:scale-125"></div>
-          <div class="relative">
-            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/25">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Usuarios</h3>
-            <p class="mt-2 min-h-12 text-sm leading-6 text-slate-500">
-              Crea, consulta, edita y desactiva las cuentas del sistema.
-            </p>
-            <div class="mt-5 flex items-center text-sm font-semibold text-blue-600">
-              Administrar usuarios
-              <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" class="ml-2 h-4 w-4 transition group-hover:translate-x-1">
-                <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.84a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.41H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" />
-              </svg>
-            </div>
-          </div>
-        <% end %>
-
-        <%= link_to roles_path,
-            class: "group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-900/10" do %>
-          <div class="absolute right-0 top-0 h-24 w-24 -translate-y-8 translate-x-8 rounded-full bg-indigo-100 transition group-hover:scale-125"></div>
-          <div class="relative">
-            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/25">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.286Z" />
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Roles</h3>
-            <p class="mt-2 min-h-12 text-sm leading-6 text-slate-500">
-              Consulta y administra los permisos y roles del sistema.
-            </p>
-            <div class="mt-5 flex items-center text-sm font-semibold text-indigo-600">
-              Administrar roles
-              <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" class="ml-2 h-4 w-4 transition group-hover:translate-x-1">
-                <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.84a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.41H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" />
-              </svg>
-            </div>
-          </div>
-        <% end %>
-
-        <%= link_to zones_path,
-            class: "group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-900/10" do %>
-          <div class="absolute right-0 top-0 h-24 w-24 -translate-y-8 translate-x-8 rounded-full bg-emerald-100 transition group-hover:scale-125"></div>
-          <div class="relative">
-            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/25">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Zonas</h3>
-            <p class="mt-2 min-h-12 text-sm leading-6 text-slate-500">
-              Gestiona las zonas geográficas registradas en el sistema.
-            </p>
-            <div class="mt-5 flex items-center text-sm font-semibold text-emerald-600">
-              Administrar zonas
-              <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" class="ml-2 h-4 w-4 transition group-hover:translate-x-1">
-                <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.84a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.41H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" />
-              </svg>
-            </div>
-          </div>
-        <% end %>
-
-        <%= link_to centers_path,
-            class: "group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-200 hover:shadow-xl hover:shadow-amber-900/10" do %>
-          <div class="absolute right-0 top-0 h-24 w-24 -translate-y-8 translate-x-8 rounded-full bg-amber-100 transition group-hover:scale-125"></div>
-          <div class="relative">
-            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-600 text-white shadow-lg shadow-amber-600/25">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" />
-              </svg>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Centros de costo</h3>
-            <p class="mt-2 min-h-12 text-sm leading-6 text-slate-500">
-              Configura y controla los centros de costo asociados a las zonas.
-            </p>
-            <div class="mt-5 flex items-center text-sm font-semibold text-amber-600">
-              Administrar centros
-              <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" class="ml-2 h-4 w-4 transition group-hover:translate-x-1">
-                <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.84a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.41H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" />
-              </svg>
-            </div>
-          </div>
-        <% end %>
-
-        <div class="rounded-2xl border border-slate-200 bg-slate-100/80 p-6">
-          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-200 text-slate-500">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-            </svg>
-          </div>
-          <div class="flex items-center justify-between gap-3">
-            <h3 class="text-xl font-bold text-slate-700">Puntos</h3>
-            <span class="rounded-full bg-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-500">Próximamente</span>
-          </div>
-          <p class="mt-2 text-sm leading-6 text-slate-500">
-            Administración de puntos y asignaciones.
-          </p>
-        </div>
-      </div>
-    </section>
+<section aria-labelledby="administration-heading" class="mx-auto max-w-6xl">
+  <div class="mb-6">
+    <p class="text-sm font-semibold uppercase tracking-wider text-blue-700">
+      Panel de administración
+    </p>
+    <h1 id="administration-heading" class="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+      Administración
+    </h1>
+    <p class="mt-2 text-sm text-slate-600">
+      Selecciona un módulo para comenzar.
+    </p>
   </div>
-</div>
+
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <%= link_to users_path,
+        class: "group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700" do %>
+      <div>
+        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-700 text-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm14 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        </div>
+        <h2 class="text-lg font-bold text-slate-900">Usuarios</h2>
+        <p class="mt-2 text-sm leading-6 text-slate-600">Crea, consulta, edita y desactiva las cuentas del sistema.</p>
+      </div>
+      <span class="mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-sm font-semibold text-blue-800">
+        Administrar usuarios <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+      </span>
+    <% end %>
+
+    <%= link_to roles_path,
+        class: "group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700" do %>
+      <div>
+        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-indigo-700 text-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m12 3 8 4v5c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4" />
+          </svg>
+        </div>
+        <h2 class="text-lg font-bold text-slate-900">Roles</h2>
+        <p class="mt-2 text-sm leading-6 text-slate-600">Consulta los roles disponibles para las cuentas del sistema.</p>
+      </div>
+      <span class="mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-sm font-semibold text-indigo-700">
+        Consultar roles <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+      </span>
+    <% end %>
+
+    <%= link_to zones_path,
+        class: "group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700" do %>
+      <div>
+        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-emerald-700 text-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+        </div>
+        <h2 class="text-lg font-bold text-slate-900">Zonas</h2>
+        <p class="mt-2 text-sm leading-6 text-slate-600">Gestiona las zonas geográficas registradas en el sistema.</p>
+      </div>
+      <span class="mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-sm font-semibold text-emerald-700">
+        Administrar zonas <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+      </span>
+    <% end %>
+
+    <%= link_to centers_path,
+        class: "group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-amber-300 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-700" do %>
+      <div>
+        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-amber-700 text-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18m-13 5h4" />
+          </svg>
+        </div>
+        <h2 class="text-lg font-bold text-slate-900">Centros de costo</h2>
+        <p class="mt-2 text-sm leading-6 text-slate-600">Configura los centros de costo asociados a las zonas.</p>
+      </div>
+      <span class="mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-sm font-semibold text-amber-700">
+        Administrar centros <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+      </span>
+    <% end %>
+
+    <%= link_to technologies_path,
+        class: "group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-violet-300 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-700" do %>
+      <div>
+        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-violet-700 text-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M3 12h3m12 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12" />
+            <circle cx="12" cy="12" r="4" />
+          </svg>
+        </div>
+        <h2 class="text-lg font-bold text-slate-900">Tecnologías</h2>
+        <p class="mt-2 text-sm leading-6 text-slate-600">Administra las tecnologías utilizadas en los puntos.</p>
+      </div>
+      <span class="mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-sm font-semibold text-violet-700">
+        Administrar tecnologías <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+      </span>
+    <% end %>
+
+    <%= link_to points_path,
+        class: "group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-700" do %>
+      <div>
+        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-cyan-700 text-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6">
+            <circle cx="12" cy="12" r="9" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v10m-3-7h4a2 2 0 1 1 0 4H9" />
+          </svg>
+        </div>
+        <h2 class="text-lg font-bold text-slate-900">Puntos</h2>
+        <p class="mt-2 text-sm leading-6 text-slate-600">Registra y administra los puntos y sus asignaciones.</p>
+      </div>
+      <span class="mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-sm font-semibold text-cyan-700">
+        Administrar puntos <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+      </span>
+    <% end %>
+  </div>
+</section>

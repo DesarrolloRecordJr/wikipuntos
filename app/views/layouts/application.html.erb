@@ -4,7 +4,6 @@
     <title><%= content_for(:title) || "WikiPuntos" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <script src="https://cdn.tailwindcss.com"></script>
     <meta name="application-name" content="WikiPuntos">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
@@ -24,8 +23,20 @@
   </head>
 
   <body>
-    <main class="min-h-screen w-full">
-      <%= yield %>
-    </main>
+    <% if current_user %>
+      <div class="min-h-screen bg-slate-50 text-slate-900">
+        <%= render "layouts/navigation" %>
+        <div class="mx-auto flex min-h-[calc(100vh-7rem)] max-w-screen-2xl">
+          <%= render "layouts/sidebar" %>
+          <main class="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8">
+            <%= yield %>
+          </main>
+        </div>
+      </div>
+    <% else %>
+      <main class="min-h-screen w-full">
+        <%= yield %>
+      </main>
+    <% end %>
   </body>
 </html>
