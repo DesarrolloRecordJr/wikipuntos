@@ -2,8 +2,8 @@
 
 one:
   code: 1
-  description: MyString
+  description: Administrador
 
 two:
   code: 2
-  description: MyString
+  description: Usuario

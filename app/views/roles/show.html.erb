@@ -1,0 +1,30 @@
+
+<div class="mx-auto max-w-3xl">
+  <header class="mb-8">
+    <p class="text-sm font-semibold uppercase tracking-wider text-blue-700">Administración</p>
+    <h1 class="mt-2 text-3xl font-bold text-slate-900">Detalle del rol</h1>
+    <p class="mt-2 text-slate-600">Consulta la información del rol seleccionado.</p>
+  </header>
+
+  <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="space-y-6">
+      <div>
+        <p class="text-sm font-semibold text-slate-500">Código</p>
+        <p class="mt-1 text-lg font-medium text-slate-900"><%= @role.code %></p>
+      </div>
+
+      <div>
+        <p class="text-sm font-semibold text-slate-500">Descripción</p>
+        <p class="mt-1 text-lg font-medium text-slate-900"><%= @role.description %></p>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <%= link_to "Editar rol", edit_role_path(@role),
+          class: "rounded-xl bg-blue-700 px-6 py-3 font-semibold text-white transition hover:bg-blue-800" %>
+
+      <%= link_to "Volver a roles", roles_path,
+          class: "rounded-xl border border-slate-300 px-6 py-3 font-semibold text-slate-700 transition hover:bg-slate-50" %>
+    </div>
+  </section>
+</div>

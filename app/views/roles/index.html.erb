@@ -1,0 +1,58 @@
+
+<div class="mx-auto max-w-5xl">
+  <header class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-wider text-blue-700">Administración</p>
+      <h1 class="mt-2 text-3xl font-bold text-slate-900">Roles</h1>
+      <p class="mt-2 text-slate-600">Consulta y administra los roles disponibles para las cuentas del sistema.</p>
+    </div>
+
+    <%= link_to "Nuevo rol", new_role_path,
+        class: "inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white transition hover:bg-blue-800" %>
+  </header>
+
+  <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm" aria-labelledby="roles-heading">
+    <div class="border-b border-slate-200 px-5 py-4 sm:px-6">
+      <h2 id="roles-heading" class="text-lg font-bold text-slate-900">Roles registrados</h2>
+    </div>
+
+    <% if @roles.any? %>
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+          <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <tr>
+              <th scope="col" class="px-5 py-3 sm:px-6">Código</th>
+              <th scope="col" class="px-5 py-3 sm:px-6">Descripción</th>
+              <th scope="col" class="px-5 py-3 sm:px-6">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-slate-100">
+            <% @roles.each do |role| %>
+              <tr class="hover:bg-blue-50/50">
+                <td class="px-5 py-4 font-mono text-slate-600 sm:px-6"><%= role.code %></td>
+                <td class="px-5 py-4 font-medium text-slate-900 sm:px-6"><%= role.description %></td>
+                <td class="px-5 py-4 sm:px-6">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <%= link_to "Ver", role_path(role),
+                        class: "font-semibold text-slate-600 hover:text-slate-900" %>
+
+                    <%= link_to "Editar", edit_role_path(role),
+                        class: "font-semibold text-blue-700 hover:text-blue-900" %>
+
+                    <%= button_to "Eliminar", role_path(role),
+                        method: :delete,
+                        form: { data: { turbo_confirm: "¿Estás seguro de eliminar este rol?" } },
+                        class: "font-semibold text-red-600 hover:text-red-800" %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="px-6 py-12 text-center text-sm text-slate-500">Todavía no hay roles registrados.</p>
+    <% end %>
+  </section>
+</div>
