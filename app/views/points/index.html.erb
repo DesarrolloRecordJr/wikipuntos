@@ -1,0 +1,89 @@
+<div class="mx-auto max-w-7xl">
+  <header class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-wider text-blue-700">Administración</p>
+      <h1 class="mt-2 text-3xl font-bold text-slate-900">Puntos</h1>
+      <p class="mt-2 text-slate-600">Consulta y administra los puntos registrados en el sistema.</p>
+    </div>
+
+    <%= link_to new_point_path,
+        class: "inline-flex items-center justify-center rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2" do %>
+      <span class="mr-2 text-lg" aria-hidden="true">+</span>
+      Crear punto
+    <% end %>
+  </header>
+
+  <% if notice.present? || alert.present? %>
+    <div class="mb-6 rounded-xl border <%= alert.present? ? 'border-red-200 bg-red-50 text-red-700' : 'border-emerald-200 bg-emerald-50 text-emerald-800' %> px-4 py-3 text-sm" role="status">
+      <%= alert.presence || notice %>
+    </div>
+  <% end %>
+
+  <section class="mb-6 grid gap-4 sm:grid-cols-2" aria-label="Resumen de puntos">
+    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <p class="text-sm font-medium text-slate-500">Total de puntos</p>
+      <p class="mt-2 text-3xl font-bold text-slate-900"><%= @points.count %></p>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <p class="text-sm font-medium text-slate-500">Registrados en los últimos 7 días</p>
+      <p class="mt-2 text-3xl font-bold text-blue-700"><%= @recent_points_count %></p>
+    </div>
+  </section>
+
+  <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm" aria-labelledby="points-list-heading">
+    <div class="border-b border-slate-200 px-5 py-4 sm:px-6">
+      <h2 id="points-list-heading" class="text-lg font-bold text-slate-900">Listado de puntos</h2>
+      <p class="mt-1 text-sm text-slate-500">Información y acciones disponibles para cada punto.</p>
+    </div>
+
+    <% if @points.any? %>
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+          <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <tr>
+              <th scope="col" class="px-5 py-3 sm:px-6">Código</th>
+              <th scope="col" class="px-5 py-3">Nombre</th>
+              <th scope="col" class="px-5 py-3">Zona</th>
+              <th scope="col" class="px-5 py-3">Centro de costo</th>
+              <th scope="col" class="px-5 py-3">Tecnología</th>
+              <th scope="col" class="px-5 py-3 text-right sm:px-6">Acciones</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <% @points.each do |point| %>
+              <tr class="transition hover:bg-blue-50/50">
+                <td class="whitespace-nowrap px-5 py-4 font-mono text-xs font-semibold text-blue-800 sm:px-6"><%= point.code %></td>
+                <td class="px-5 py-4">
+                  <p class="font-semibold text-slate-900"><%= point.name %></p>
+                  <p class="mt-1 max-w-xs truncate text-xs text-slate-500"><%= point.address %></p>
+                </td>
+                <td class="whitespace-nowrap px-5 py-4 text-slate-600"><%= point.zone.name %></td>
+                <td class="whitespace-nowrap px-5 py-4 text-slate-600"><%= point.center.name %></td>
+                <td class="whitespace-nowrap px-5 py-4 text-slate-600"><%= point.technology.name %></td>
+                <td class="whitespace-nowrap px-5 py-4 sm:px-6">
+                  <div class="flex justify-end gap-2">
+                    <%= link_to "Ver", point_path(point),
+                        class: "rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100" %>
+                    <%= link_to "Editar", edit_point_path(point),
+                        class: "rounded-lg border border-blue-200 px-3 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-50" %>
+                    <%= button_to "Eliminar", point_path(point),
+                        method: :delete,
+                        form: { data: { turbo_confirm: "¿Estás seguro de eliminar este punto?" } },
+                        class: "rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50" %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="px-6 py-14 text-center">
+        <h3 class="text-lg font-semibold text-slate-900">Aún no hay puntos registrados</h3>
+        <p class="mt-2 text-sm text-slate-500">Crea el primer punto para comenzar a administrar asignaciones.</p>
+        <%= link_to "Crear primer punto", new_point_path,
+            class: "mt-5 inline-flex rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800" %>
+      </div>
+    <% end %>
+  </section>
+</div>

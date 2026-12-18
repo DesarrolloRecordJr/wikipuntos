@@ -1,0 +1,21 @@
+one:
+  code: "001"
+  name: Punto Norte
+  address: Calle 10
+  phone: "3001234567"
+  serial: SER001
+  cell: CEL001
+  zone: one
+  center: one
+  technology: one
+
+two:
+  code: "002"
+  name: Punto Sur
+  address: Calle 20
+  phone: "3007654321"
+  serial: SER002
+  cell: CEL002
+  zone: two
+  center: two
+  technology: two
